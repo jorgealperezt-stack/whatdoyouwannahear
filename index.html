@@ -391,6 +391,67 @@ code{background:var(--ice);padding:2px 7px;border-radius:7px;font-size:13px}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 .eq.off i{animation:none;height:3px;background:var(--txt-3)}
 
+/* account + checkout */
+.onb,.pay{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;background:#0d0d0f;color:#fff;overflow:auto}
+.onb.on,.pay.on{display:flex}
+.onb .hero{position:relative;flex:none;height:46%;min-height:250px;background:#222 center/cover}
+.onb .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,15,.15),rgba(13,13,15,.2) 45%,#0d0d0f)}
+.onb .hero .lg{position:absolute;left:22px;bottom:14px;z-index:1;font-weight:900;font-size:34px;line-height:.98;letter-spacing:-.045em}
+.onb .hero .lg i{font-style:normal;color:var(--mango)}
+.onb .langs{position:absolute;top:calc(14px + var(--safe-t));right:14px;z-index:1;display:flex;gap:6px}
+.onb .langs button{border:0;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-weight:800;font-size:12px;min-height:32px;padding:5px 11px}
+.onb .langs button[aria-pressed="true"]{background:#fff;color:#000}
+.onb .bd{padding:18px 22px calc(22px + var(--safe-b));display:flex;flex-direction:column;gap:10px;flex:1}
+.onb h2{font-size:26px;font-weight:900;letter-spacing:-.035em;margin:4px 0 0}
+.onb p{color:var(--txt-2);margin:0;font-size:15px;line-height:1.45}
+.onb .err{color:#ffb0a8;font-size:13.5px;font-weight:600;min-height:18px}
+.onb .chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--txt-2);margin:4px 0}
+.onb .chk input{width:20px;height:20px;accent-color:var(--mango);flex:none;margin-top:1px}
+.onb .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.onb .field{margin:0}
+.onb .sp{flex:1}
+.onb .link{background:none;border:0;color:#fff;font-weight:700;text-decoration:underline;padding:8px;min-height:40px}
+.onb .bonus{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;background:rgba(255,181,71,.16);color:var(--mango);border-radius:999px;padding:8px 14px;font-weight:800}
+.pay .ptop{display:flex;align-items:center;gap:12px;padding:calc(16px + var(--safe-t)) 18px 8px}
+.pay .ptop h3{font-size:19px;font-weight:800}
+.pay .pb{padding:8px 18px calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:12px;flex:1}
+.pay .item{display:flex;gap:12px;align-items:center;background:var(--glass);border-radius:18px;padding:10px}
+.pay .item .art{width:56px;height:56px;border-radius:12px;flex:none}
+.pay .item b{display:block;font-size:15.5px}
+.pay .item span{font-size:13px;color:var(--txt-2)}
+.pay .tot{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 0}
+.pay .tot b{font-size:34px;font-weight:900;letter-spacing:-.03em}
+.pay .meth{display:flex;flex-direction:column;gap:8px}
+.pay .meth label{display:flex;gap:12px;align-items:center;background:var(--glass);border-radius:16px;padding:12px 14px;border:2px solid transparent;cursor:pointer}
+.pay .meth label:has(input:checked){border-color:#fff}
+.pay .meth label.off{opacity:.45;cursor:not-allowed}
+.pay .meth input{accent-color:#fff;width:18px;height:18px}
+.pay .meth b{display:block;font-size:14.5px}
+.pay .meth span{font-size:12.5px;color:var(--txt-2)}
+.pay .sp{flex:1}
+.pay .demo{font-size:12px;color:var(--txt-3);text-align:center}
+.pay .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px}
+.spin{width:56px;height:56px;border-radius:50%;border:5px solid var(--glass-2);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.okc{width:84px;height:84px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;animation:pop .45s var(--ease)}
+.okc svg{width:44px;height:44px}
+.okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .45s .2s ease forwards}
+.okc.bad{background:var(--coral-btn)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pay .rcpt{width:100%;background:var(--glass);border-radius:18px;padding:6px 14px;text-align:left}
+.pay .rcpt div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--stroke);font-size:13.5px}
+.pay .rcpt div:last-child{border:0}
+.pay .rcpt div span{color:var(--txt-2)}
+.pay .rcpt div b{text-align:right}
+.acct{background:var(--glass);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center}
+.acct .av{width:46px;height:46px;border-radius:50%;background:var(--mango);color:#000;display:grid;place-items:center;font-weight:900;font-size:19px;flex:none}
+.acct b{display:block}
+.acct span{font-size:13px;color:var(--txt-2)}
+.plist{list-style:none;margin:8px 0 0;padding:0}
+.plist li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--stroke);font-size:13.5px}
+.plist li span{color:var(--txt-2);font-size:12.5px;display:block}
+
 /* language, rules, calculator */
 .app-top .tr{display:flex;align-items:center;gap:8px}
 .lang{border:0;border-radius:999px;background:var(--glass);color:#fff;font-weight:800;font-size:12px;padding:6px 10px;min-height:30px;display:inline-flex;align-items:center;gap:5px}
@@ -466,7 +527,8 @@ body.presenting .dock .dock-body{display:none}
   .card{padding:16px}
   .dock{left:10px;right:10px;width:auto;bottom:calc(66px + var(--safe-b));border-radius:16px}
   body:not(.v-guest) .dock{bottom:calc(12px + var(--safe-b))}
-  body.sheet-open .dock,body.modal-open .dock{display:none}
+  body.sheet-open .dock,body.modal-open .dock,body.paying .dock,body.onb-open .dock{display:none}
+  .onb,.pay{position:fixed;z-index:60}
   body.v-guest .toast{bottom:calc(140px + var(--safe-b))}
   .app-body{padding-bottom:90px}
   .pres,body.v-guest .pres{left:10px;right:10px;top:auto;width:auto;bottom:calc(70px + var(--safe-b));padding:14px 14px 12px}
@@ -515,7 +577,7 @@ body.presenting .dock .dock-body{display:none}
         <div class="app" id="app">
           <div class="app-bg"><img id="appBg" alt=""></div>
           <div class="banner" id="banner" role="status" aria-live="polite"><div class="ic" id="bannerIc">!</div><div><b id="bannerT"></b><span id="bannerS"></span></div></div>
-          <div class="app-top"><span>Habitación <b style="color:#fff">214</b> · Margaritas</span><span class="tr"><button class="lang" id="langBtn" data-notr aria-label="Idioma · Language · Sprache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langLbl">ES</span></button><span class="pts" id="ptsPill">Puntos <b id="myPts">0</b></span></span></div>
+          <div class="app-top"><span id="who">Habitación <b style="color:#fff">214</b> · Margaritas</span><span class="tr"><button class="lang" id="langBtn" data-notr aria-label="Idioma · Language · Sprache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langLbl">ES</span></button><span class="pts" id="ptsPill">Puntos <b id="myPts">0</b></span></span></div>
           <div class="app-body" id="appBody"></div>
           <nav class="tabbar" aria-label="Secciones de la app">
             <button data-tab="zones" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>Suena</button>
@@ -529,6 +591,8 @@ body.presenting .dock .dock-body{display:none}
             <div class="sh-body" id="sheetBody"></div>
             <div class="sh-foot" id="sheetFoot"></div>
           </div>
+          <div class="pay" id="pay" role="dialog" aria-modal="true" aria-label="Pago"></div>
+          <div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="Cuenta"></div>
           <div class="modal" id="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle"><div class="mcard" id="modalCard"></div></div>
         </div>
       </div>
@@ -769,18 +833,21 @@ const RX = [ ["fire","🔥"], ["clap","👏"], ["dance","💃"], ["sleep","😴"
 const GIFTS = [ { max:5, name:"Café", cost:0.30 }, { max:10, name:"Cerveza o refresco", cost:0.70 }, { max:999, name:"Cóctel", cost:1.20 } ];
 const SHOP = [ { name:"Café", pts:30 }, { name:"Cerveza o refresco", pts:50 }, { name:"Cóctel", pts:90 }, { name:"Turno gratis de 15 min", pts:120, turn:true } ];
 const ROOMS = ["108","127","215","318","402","506","233","611"];
-const SONG_MIN = 3.5, ME = "214";
+const SONG_MIN = 3.5;
+let USER = store.get("user", null), ME = USER && USER.room ? String(USER.room) : "214";
+function fixRooms(){ const spare = ["509","147","322","618","256"]; const i = ROOMS.indexOf(ME); if(i>=0) ROOMS[i] = spare.find(r => r!==ME && !ROOMS.includes(r)); }
+fixRooms();
 
 /* ---------- state ---------- */
 let S;
 function emptyRx(){ return { fire:0, clap:0, dance:0, sleep:0 }; }
 function freshState(){
-  const st = { now:13*60+5, speed:10, bots:true, prices:{...DEFAULT_PRICES}, rules:JSON.parse(JSON.stringify(DEFAULT_RULES)), me:{ points:0, vouchers:[], stealsToday:0, freeLocalUsed:false, freeTurns:0 }, zones:{}, events:[], rank:{}, seq:1 };
+  const st = { now:13*60+5, speed:10, bots:true, prices:{...DEFAULT_PRICES}, rules:JSON.parse(JSON.stringify(DEFAULT_RULES)), me:{ points:0, vouchers:[], stealsToday:0, freeLocalUsed:false, freeTurns:0, payments:[] }, zones:{}, events:[], rank:{}, seq:1 };
   ZONES.forEach(z => st.zones[z.id] = { turn:null, queue:[] });
   seedMorning(st);
-  st.zones.piscina.turn = { room:"318", style:"reggaeton", start:st.now-6, dur:15, paid:3, kind:"turn", rx:{fire:4,clap:2,dance:3,sleep:1}, myRx:{} };
-  st.zones.poolbar.turn = { room:"402", style:"schlager", start:st.now-2, dur:30, paid:4, kind:"turn", rx:{fire:1,clap:3,dance:0,sleep:0}, myRx:{} };
-  st.zones.terraza.turn = { room:"127", style:"bossa-nova", start:st.now-4, dur:15, paid:2, kind:"turn", rx:{fire:2,clap:1,dance:0,sleep:0}, myRx:{} };
+  st.zones.piscina.turn = { room:ROOMS[3], style:"reggaeton", start:st.now-6, dur:15, paid:3, kind:"turn", rx:{fire:4,clap:2,dance:3,sleep:1}, myRx:{} };
+  st.zones.poolbar.turn = { room:ROOMS[4], style:"schlager", start:st.now-2, dur:30, paid:4, kind:"turn", rx:{fire:1,clap:3,dance:0,sleep:0}, myRx:{} };
+  st.zones.terraza.turn = { room:ROOMS[1], style:"bossa-nova", start:st.now-4, dur:15, paid:2, kind:"turn", rx:{fire:2,clap:1,dance:0,sleep:0}, myRx:{} };
   return st;
 }
 function rng(seed){ return () => { seed = (seed*16807) % 2147483647; return (seed-1)/2147483646; }; }
@@ -1195,10 +1262,99 @@ function breakdownHTML(){
 function celebrate(e){ const r = (e && e.currentTarget) ? e.currentTarget.getBoundingClientRect() : { left:innerWidth/2, top:innerHeight/2, width:0 }; confetti(r.left + r.width/2, r.top); vibrate(40); }
 function pay(e){
   unlockAudio();
-  const zid = sheetZone, r = buyTurn(sheetZone, sheetStyle, sheetDur);
-  if(!r.ok) return toast(r.msg);
-  celebrate(e); closeSheet(); selZone = zid; tab = "zones"; renderGuest();
-  banner(r.isSteal ? "¡Zona conquistada!" : "¡Ya suena lo tuyo!", `${eur(r.price)} cargados a la habitación ${ME}`, "ok");
+  const zid = sheetZone, style = sheetStyle, dur = sheetDur, z = zoneById(zid), t = S.zones[zid].turn;
+  const isSteal = t && t.kind==="turn" && t.room!==ME && remaining(t) > 0.2;
+  if(isQuiet()) return toast(quietMsg());
+  checkout({
+    concept: `${isSteal ? "Quitar el turno" : "Turno"} · ${z.name}`,
+    title: styleName(style), sub: `${z.name} · ${dur} min`, art: artTag({ style }, ""),
+    amount: () => isSteal ? stealPrice(z, dur, style).total : turnPrice(z, dur, style),
+    run: () => buyTurn(zid, style, dur),
+    done: (r) => { closeSheet(); selZone = zid; tab = "zones"; renderGuest(); celebrate(); banner(r.isSteal ? "¡Zona conquistada!" : "¡Ya suena lo tuyo!", `${eur(r.price)} · Pago verificado`, "ok"); }
+  });
+}
+/* ---------- checkout (simulated, nothing is charged) ---------- */
+let CO = null;
+function payRef(){ const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = "WD-2026-"; for(let i=0;i<6;i++) s += a[Math.floor(Math.random()*a.length)]; return s; }
+function checkout(o){
+  CO = Object.assign({ method:"room", step:"review" }, o);
+  $("#pay").classList.add("on"); document.body.classList.add("paying");
+  renderPay();
+}
+function closePay(){ $("#pay").classList.remove("on"); document.body.classList.remove("paying"); CO = null; }
+function renderPay(){
+  if(!CO) return;
+  const el = $("#pay"), amt = CO.amount(), need = Math.ceil(amt*10), canPts = S.me.points >= need;
+  if(CO.method==="pts" && !canPts) CO.method = "room";
+  if(CO.step==="review"){
+    el.innerHTML = `<div class="ptop"><button class="x" id="payX" aria-label="Cancelar" style="width:40px;height:40px;border-radius:50%;border:0;background:var(--glass);color:#fff;font-size:20px">×</button><h3>Confirmar pago</h3></div>
+    <div class="pb">
+      <div class="item">${CO.art || ""}<div><b>${esc(CO.title)}</b><span>${esc(CO.sub)}</span></div></div>
+      <div class="tot"><span style="color:var(--txt-2);font-weight:700">Total</span><b data-live="payamt">${eur(amt)}</b></div>
+      <div class="sec" style="margin:8px 0 0">Forma de pago</div>
+      <div class="meth">
+        <label><input type="radio" name="pm" value="room" ${CO.method==="room"?"checked":""}><div><b>Cargo a la habitación ${ME}</b><span>Se paga al hacer el check-out</span></div></label>
+        <label class="${canPts?"":"off"}"><input type="radio" name="pm" value="pts" ${CO.method==="pts"?"checked":""} ${canPts?"":"disabled"}><div><b>Con mis puntos</b><span>${need} puntos · tienes ${S.me.points}</span></div></label>
+      </div>
+      <div class="sp"></div>
+      <button class="btn block" id="payGo">Pagar ${eur(amt)}</button>
+      <div class="demo">Demo académica: el pago se simula y no se cobra nada.</div>
+    </div>`;
+    el.querySelectorAll('input[name="pm"]').forEach(i => i.onchange = () => { CO.method = i.value; renderPay(); });
+    $("#payX").onclick = closePay;
+    $("#payGo").onclick = payConfirm;
+    setTimeout(() => $("#payGo")?.focus({preventScroll:true}), 50);
+  } else if(CO.step==="proc"){
+    el.innerHTML = `<div class="center"><div class="spin" aria-hidden="true"></div><h3 style="font-size:20px;margin-top:10px">Verificando el pago…</h3><p style="color:var(--txt-2);margin:0">${CO.method==="pts" ? "Descontando tus puntos" : `Conectando con la habitación ${ME}`}</p></div>`;
+  } else if(CO.step==="ok"){
+    const P = CO.pay;
+    el.innerHTML = `<div class="center">
+      <div class="okc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 style="font-size:24px;font-weight:900;letter-spacing:-.03em;margin-top:8px">Pago verificado</h3>
+      <div style="font-size:30px;font-weight:900">${P.method==="pts" ? `${P.pts} puntos` : eur(P.amount)}</div>
+      <div class="rcpt">
+        <div><span>Concepto</span><b>${esc(P.concept)}</b></div>
+        <div><span>Forma de pago</span><b>${P.method==="pts" ? "Puntos" : `Habitación ${ME}`}</b></div>
+        <div><span>Referencia</span><b>${P.ref}</b></div>
+        <div><span>Hora</span><b>${hhmm(P.t)}</b></div>
+      </div>
+      <button class="btn block" id="payDone" style="margin-top:8px">Listo</button>
+      <div class="demo">Demo académica: el pago se simula y no se cobra nada.</div></div>`;
+    $("#payDone").onclick = () => { const d = CO.done, r = CO.res; closePay(); d && d(r); };
+    setTimeout(() => $("#payDone")?.focus({preventScroll:true}), 50);
+  } else {
+    el.innerHTML = `<div class="center"><div class="okc bad"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></div>
+      <h3 style="font-size:22px;font-weight:900;margin-top:8px">No se ha podido completar el pago</h3><p style="color:var(--txt-2);margin:0">${esc(CO.err || "")}</p>
+      <button class="btn glass block" id="payBack" style="margin-top:12px">Volver</button></div>`;
+    $("#payBack").onclick = closePay;
+  }
+}
+function payConfirm(){
+  if(!CO || CO.step!=="review") return;
+  unlockAudio();
+  CO.step = "proc"; renderPay();
+  setTimeout(() => {
+    if(!CO) return;
+    const amt = CO.amount(), need = Math.ceil(amt*10);
+    if(CO.method==="pts" && S.me.points < need){ CO.step = "err"; CO.err = "No tienes puntos suficientes."; return renderPay(); }
+    const r = CO.run();
+    if(!r || !r.ok){ CO.step = "err"; CO.err = r ? r.msg : ""; return renderPay(); }
+    const pts = Math.ceil(r.price*10);
+    if(CO.method==="pts"){ S.me.points -= pts; bumpPts(); }
+    const P = { ref:payRef(), t:S.now, amount:r.price, pts, method:CO.method, concept:CO.concept };
+    S.me.payments = S.me.payments || []; S.me.payments.unshift(P); save();
+    CO.pay = P; CO.res = r; CO.step = "ok"; vibrate([30,40,30]); renderPay(); renderGuest();
+  }, reduced() ? 400 : 1400);
+}
+function canAddSong(zid){ if(isQuiet()) return quietMsg(); if(S.zones[zid].queue.filter(q => q.room===ME).length >= S.prices.songsInRow) return `Máximo ${S.prices.songsInRow} canciones seguidas por persona.`; return ""; }
+function buySong(zid, song){
+  const w = canAddSong(zid); if(w) return toast(w);
+  const free = song.local && !S.me.freeLocalUsed;
+  if(free){ const r = addSong(zid, song); if(r.ok){ celebrate(); toast("Canción del artista local: gratis hoy."); } else toast(r.msg); return; }
+  checkout({ concept:`Canción suelta · ${zoneById(zid).name}`, title:song.title || "Canción", sub:`${zoneById(zid).name} · canción suelta`,
+    art: song.img ? `<div class="art"><img src="${esc(song.img)}" alt=""></div>` : artTag({ uri:song.uri, title:song.title }, ""),
+    amount: () => S.prices.song, run: () => addSong(zid, song),
+    done: () => { celebrate(); banner("Canción pedida", `${song.title || "Tu canción"} · ${zoneById(zid).name}`, "ok"); } });
 }
 
 function renderSong(){
@@ -1233,17 +1389,17 @@ function renderSong(){
       if(!uri || !uri.includes(":track:")) return toast("Pega un enlace de canción (open.spotify.com/track/…).");
       unlockAudio();
       const m = await Promise.race([fetchMeta(uri), new Promise(r => setTimeout(() => r(null), 2000))]);
-      const r = addSong(songZone, { uri, title: m?.title || "Tu canción", img: m?.thumb || "" });
-      if(r.ok){ celebrate(e); banner("Canción pedida", `${m?.title || "Tu canción"} · ${zoneById(songZone).name}`, "ok"); $("#songLink").value = ""; $("#songPreview").innerHTML = ""; } else toast(r.msg);
+      $("#songLink").value = ""; $("#songPreview").innerHTML = "";
+      buySong(songZone, { uri, title: m?.title || "Tu canción", img: m?.thumb || "" });
     };
   }
-  $("#songLocal").onclick = (e) => { unlockAudio(); const r = addSong(songZone, { uri:lu, title:CFG.artistName || "Artista de la isla", local:true }); if(r.ok){ celebrate(e); toast(r.price===0 ? "Canción del artista local: gratis hoy." : "Canción del artista local pedida."); } else toast(r.msg); };
+  $("#songLocal").onclick = () => { unlockAudio(); buySong(songZone, { uri:lu, title:CFG.artistName || "Artista de la isla", local:true }); };
   hydrateCovers(body); renderSongQueue();
 }
 function renderResults(){
   const box = $("#songResults"); if(!box) return;
   box.innerHTML = lastResults.map((r,i) => `<button class="res" data-i="${i}"><img src="${esc(r.img||BLANK)}" alt=""><div><div class="t">${esc(r.title)}</div><div class="a">${esc(r.artist)}</div></div><span class="p">${eur(S.prices.song)}</span></button>`).join("");
-  box.querySelectorAll("[data-i]").forEach(b => b.onclick = (e) => { const r = lastResults[+b.dataset.i]; unlockAudio(); const res = addSong(songZone, r); if(res.ok){ celebrate(e); toast(`«${r.title}» en cola.`); } else toast(res.msg); });
+  box.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { const r = lastResults[+b.dataset.i]; unlockAudio(); buySong(songZone, r); });
 }
 function renderSongQueue(){
   const box = $("#songQueue"); if(!box) return;
@@ -1259,9 +1415,9 @@ function renderRank(){
   let h = `<div class="h-title">DJ del día</div><div class="podium">${pod(top3[1],1)}${pod(top3[0],0)}${pod(top3[2],2)}</div>
     <p class="hint">Suman los minutos que suena tu música, las reacciones (🔥 ×3, 👏 y 💃 ×2, 😴 resta) y cada turno que quitas (+5). El DJ del día gana un cóctel y un turno gratis para mañana.</p>
     <div class="sec">Clasificación</div><ul class="rl">`;
-  L.slice(0,8).forEach((r,i) => h += `<li class="${r.room===ME?"me":""}"><span class="pos">${i+1}</span><div><b>${r.room===ME?"Tú · hab. 214":"Habitación "+r.room}</b><div class="meta">${Math.round(r.min)} min · 🔥 ${r.fire} · quitados ${r.steals}</div></div><span class="sc">${r.score}</span></li>`);
+  L.slice(0,8).forEach((r,i) => h += `<li class="${r.room===ME?"me":""}"><span class="pos">${i+1}</span><div><b>${r.room===ME?"Tú · hab. "+ME:"Habitación "+r.room}</b><div class="meta">${Math.round(r.min)} min · 🔥 ${r.fire} · quitados ${r.steals}</div></div><span class="sc">${r.score}</span></li>`);
   h += `</ul>`;
-  if(myPos > 8){ const me = L[myPos-1]; h += `<ul class="rl"><li class="me"><span class="pos">${myPos}</span><div><b>Tú · hab. 214</b><div class="meta">${Math.round(me.min)} min · 🔥 ${me.fire}</div></div><span class="sc">${me.score}</span></li></ul>`; }
+  if(myPos > 8){ const me = L[myPos-1]; h += `<ul class="rl"><li class="me"><span class="pos">${myPos}</span><div><b>Tú · hab. ${ME}</b><div class="meta">${Math.round(me.min)} min · 🔥 ${me.fire}</div></div><span class="sc">${me.score}</span></li></ul>`; }
   h += `<div class="sec">Insignias de hoy</div><div class="badges">${badges().map(b => `<div class="badge ${b.w && b.w.room===ME?"mine":""}"><div class="ic">${b.ic}</div><b>${b.t}</b><span>${b.w ? (b.w.room===ME ? "¡Es tuya!" : "Hab. "+b.w.room) : "—"} · ${b.d}</span></div>`).join("")}</div>`;
   body.innerHTML = h;
 }
@@ -1280,7 +1436,12 @@ function renderRewards(){
 function renderMore(){
   const body = $("#appBody");
   const items = [["tv", PHOTOS.pool2, "Pantalla de la zona", "La tele de la piscina, para el proyector"], ["hotel", PHOTOS.buffet, "Panel del hotel", "Ingresos, estilos y datos de los huéspedes"], ["how", PHOTOS.palms, "Cómo funciona", "El concepto y por qué es marketing"], ["settings", PHOTOS.room, "Ajustes y Spotify", "Spotify, artista de la isla, fotos y playlists"], ["pres", PHOTOS.hero, "Modo presentación", "Demo guiada de 3 minutos para la clase"]];
-  body.innerHTML = `<div class="h-title">Más</div><div class="menu">${items.map(([v,ph,t,s]) => `<button data-go="${v}"><img src="${PH(ph,200)}" alt=""><div><b>${t}</b><span>${s}</span></div></button>`).join("")}</div>
+  const pays = (S.me.payments || []).slice(0,5);
+  body.innerHTML = `<div class="h-title">Más</div>
+    <div class="acct"><div class="av">${esc((USER?.name || "?")[0].toUpperCase())}</div><div style="flex:1;min-width:0"><b>${esc(USER ? USER.name + " " + USER.surname : "Invitado")}</b><span>Habitación ${ME} · ${S.me.points} puntos</span></div><button class="btn glass sm" id="logout">Cerrar sesión</button></div>
+    <div class="sec">Mis pagos</div>
+    ${pays.length ? `<ul class="plist">${pays.map(p => `<li><div>${esc(p.concept)}<span>${hhmm(p.t)} · ${p.ref}</span></div><b>${p.method==="pts" ? p.pts+" pts" : eur(p.amount)}</b></li>`).join("")}</ul>` : `<p class="hint" style="margin-top:0">Aún no has pagado nada.</p>`}
+    <div class="sec">Más opciones</div><div class="menu">${items.map(([v,ph,t,s]) => `<button data-go="${v}"><img src="${PH(ph,200)}" alt=""><div><b>${t}</b><span>${s}</span></div></button>`).join("")}</div>
     <div class="sec">Idioma</div>
     <div class="seg" role="group" aria-label="Idioma" data-notr style="margin:0 0 6px">${LANGS.map(([c,n]) => `<button data-lang="${c}" aria-pressed="${LANG===c}">${n}</button>`).join("")}</div>
     <div class="sec">Mandos para la clase</div>
@@ -1291,6 +1452,7 @@ function renderMore(){
     <p class="hint" style="margin-top:16px">Prototipo académico de la ULPGC. Sin relación con Barceló Hotel Group. Pagos y huéspedes simulados.</p>`;
   body.querySelectorAll("[data-go]").forEach(b => b.onclick = () => b.dataset.go==="pres" ? presStart() : switchView(b.dataset.go));
   body.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  $("#logout").onclick = logout;
   $("#botsOn2").onchange = e => { S.bots = e.target.checked; $("#botsOn").checked = S.bots; save(); };
   body.querySelectorAll("[data-speed2]").forEach(b => b.onclick = () => { setSpeed(+b.dataset.speed2); renderMore(); });
   bindActs(body); renderFeed();
@@ -1335,7 +1497,7 @@ function renderFeed(){
   const html = list.length ? list.map(e => `<li><span class="t">${hhmm(e.t)}</span><span>${esc(feedLabel(e))}</span><span class="amt ${e.amount<0?"neg":""}">${e.amount ? (e.amount>0?"+":"")+eur(e.amount) : ""}</span></li>`).join("") : `<li><span></span><span style="opacity:.7">Todavía no ha pasado nada. Pon música en una zona.</span><span></span></li>`;
   ["#feed","#feed2","#feed3"].forEach(s => { const el = $(s); if(el) el.innerHTML = html; });
 }
-function miniRankHTML(n=5){ return ranking().slice(0,n).map((r,i) => `<li><span class="pos">${i+1}</span><span>${r.room===ME ? "Tú (214)" : "Hab. "+r.room}</span><span class="sc">${r.score}</span></li>`).join(""); }
+function miniRankHTML(n=5){ return ranking().slice(0,n).map((r,i) => `<li><span class="pos">${i+1}</span><span>${r.room===ME ? `Tú (${ME})` : "Hab. "+r.room}</span><span class="sc">${r.score}</span></li>`).join(""); }
 function renderSideRank(){ const el = $("#sideRank"); if(el) el.innerHTML = miniRankHTML(5); }
 
 /* ========== TV ========== */
@@ -1349,7 +1511,7 @@ function renderTv(){
   const z = zoneById(tvZone), n = nowInfo(tvZone), zs = S.zones[tvZone], t = zs.turn;
   $("#tvZone").textContent = z.name + (isPeak(z) ? " · hora punta" : "") + ` · máx. ${volMax(tvZone)} dB`;
   $("#tvStyle").textContent = n.title;
-  $("#tvWho").textContent = t ? (t.room===ME ? "Puesta por la habitación 214 (tú)" : `Puesta por la habitación ${t.room}`) : "Música del hotel. La zona está libre: ¡ponla tú!";
+  $("#tvWho").textContent = t ? (t.room===ME ? `Puesta por la habitación ${ME} (tú)` : `Puesta por la habitación ${t.room}`) : "Música del hotel. La zona está libre: ¡ponla tú!";
   const ph = n.style ? stylePhoto(n.style) : "";
   $("#tvArt").innerHTML = nowArt(tvZone, "") + (ph && n.uri ? `<img class="tv-mini" data-cover="${esc(n.uri)}" src="${esc(COVERS[n.uri] || BLANK)}" alt="">` : "");
   hydrateCovers($("#view-tv"));
@@ -1508,6 +1670,7 @@ function live(){
   document.querySelectorAll('[data-live="act"]').forEach(el => { const h = actHTML(el.dataset.z); if(el._h!==h){ el._h = h; el.innerHTML = h; el.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { unlockAudio(); openSheet(b.dataset.open); }); } });
   document.querySelectorAll('[data-live="zr"]').forEach(el => { const h = zrHTML(zoneById(el.dataset.z)); if(el._h!==h){ el._h = h; el.innerHTML = h; } });
   document.querySelectorAll("[data-rxz]").forEach(g => { const t = S.zones[g.dataset.rxz].turn; if(!t || !t.rx) return; g.querySelectorAll("[data-rx]").forEach(b => { const s = b.querySelector("span"), v = String(t.rx[b.dataset.rx]||0); if(s && s.textContent!==v) s.textContent = v; }); });
+  if(CO && CO.step==="review"){ const pa = document.querySelector('[data-live="payamt"]'), a = eur(CO.amount()); if(pa && pa.textContent!==a){ pa.textContent = a; const g = $("#payGo"); if(g) g.textContent = `Pagar ${a}`; } }
   const bd = document.querySelector('[data-live="breakdown"]'); if(bd && sheetZone){ const h = breakdownHTML(); if(bd._h!==h){ bd._h = h; bd.innerHTML = h; } }
   if(currentView==="tv"){
     const z = zoneById(tvZone), t = S.zones[tvZone].turn;
@@ -1533,7 +1696,7 @@ function renderAll(){
 let currentView = "guest";
 function switchView(v){
   currentView = v;
-  document.body.className = "v-" + v + (sheetZone ? " sheet-open" : "") + ($("#modal").classList.contains("open") ? " modal-open" : "") + (typeof PRES!=="undefined" && PRES.on ? " presenting" : "");
+  document.body.className = "v-" + v + (sheetZone ? " sheet-open" : "") + ($("#modal").classList.contains("open") ? " modal-open" : "") + (typeof PRES!=="undefined" && PRES.on ? " presenting" : "") + (CO ? " paying" : "") + ($("#onb").classList.contains("on") ? " onb-open" : "");
   document.querySelectorAll(".views button").forEach(b => b.setAttribute("aria-current", b.dataset.view===v ? "page" : "false"));
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id==="view-"+v));
   if(v==="tv"){ renderTvTabs(); renderTv(); }
@@ -1550,7 +1713,7 @@ document.querySelectorAll(".tabbar button").forEach(b => b.onclick = () => { tab
 document.querySelectorAll("[data-speed]").forEach(b => b.onclick = () => setSpeed(+b.dataset.speed));
 bindActs(document.querySelector(".side"));
 $("#sheetBack").onclick = closeSheet;
-document.addEventListener("keydown", e => { if(e.key==="Escape"){ if($("#modal").classList.contains("open")) closeModal(); else closeSheet(); } });
+document.addEventListener("keydown", e => { if(e.key==="Escape"){ if(CO && CO.step!=="proc") closePay(); else if($("#modal").classList.contains("open")) closeModal(); else closeSheet(); } });
 document.addEventListener("error", e => { if(e.target && e.target.tagName==="IMG") e.target.style.visibility = "hidden"; }, true);
 document.addEventListener("load", e => { if(e.target && e.target.tagName==="IMG") e.target.style.visibility = ""; }, true);
 $("#botsOn").onchange = e => { S.bots = e.target.checked; save(); };
@@ -1739,7 +1902,20 @@ const I18N = {};
  ["Brasil tranquilo","Laid-back Brazil","Entspanntes Brasilien"],["Ritmo africano","African rhythm","Afrikanischer Rhythmus"],["Lo que más suena","What's playing most","Was gerade am meisten läuft"],["Las que se sabe todo el mundo","The ones everyone knows","Die jeder kennt"],
  ["Para la pista","For the dance floor","Für die Tanzfläche"],["Clásicos para todos","Classics for everyone","Klassiker für alle"],["Nostalgia total","Pure nostalgia","Pure Nostalgie"],["Guitarras de siempre","Timeless guitars","Zeitlose Gitarren"],
  ["Hasta las 13:00","Until 13:00","Bis 13:00"],["Ritmo suave","Smooth beats","Sanfter Beat"],["Versiones tranquilas","Mellow covers","Ruhige Versionen"],["Para leer o charlar","For reading or chatting","Zum Lesen oder Plaudern"],["Copa en mano","Drink in hand","Drink in der Hand"],
- ["Calma total","Total calm","Pure Ruhe"],["Mitad de precio y +20 puntos","Half price and +20 points","Halber Preis und +20 Punkte"],["Prototipo académico de la ULPGC. Sin relación con Barceló Hotel Group. Pagos y huéspedes simulados.","Academic prototype (ULPGC). Not affiliated with Barceló Hotel Group. Payments and guests are simulated.","Akademischer Prototyp (ULPGC). Keine Verbindung zu Barceló Hotel Group. Zahlungen und Gäste sind simuliert."],["Cerrar","Close","Schließen"],["Secciones de la app","App sections","App-Bereiche"],["Zona","Area","Bereich"],["Duración","Duration","Dauer"],["Categorías","Categories","Kategorien"]
+ ["Calma total","Total calm","Pure Ruhe"],["Mitad de precio y +20 puntos","Half price and +20 points","Halber Preis und +20 Punkte"],["Prototipo académico de la ULPGC. Sin relación con Barceló Hotel Group. Pagos y huéspedes simulados.","Academic prototype (ULPGC). Not affiliated with Barceló Hotel Group. Payments and guests are simulated.","Akademischer Prototyp (ULPGC). Keine Verbindung zu Barceló Hotel Group. Zahlungen und Gäste sind simuliert."],["Cerrar","Close","Schließen"],["Hab.","Room","Zi."],
+ ["La música del hotel la eliges tú","You choose the hotel's music","Du wählst die Musik im Hotel"],["Pon tu estilo en la piscina, el bar o la terraza, reacciona a lo que suena y gana premios.","Play your style at the pool, the bar or the terrace, react to what's on and win prizes.","Leg deinen Stil am Pool, an der Bar oder auf der Terrasse auf, reagiere auf die Musik und gewinne Prämien."],
+ ["Crear cuenta","Create account","Konto erstellen"],["Ya tengo cuenta","I already have an account","Ich habe schon ein Konto"],["Crea tu cuenta","Create your account","Erstelle dein Konto"],["Con los datos de tu reserva. Se guardan solo en este navegador.","With your booking details. They're only stored in this browser.","Mit deinen Buchungsdaten. Sie werden nur in diesem Browser gespeichert."],
+ ["Nombre","First name","Vorname"],["Apellido","Surname","Nachname"],["Número de habitación","Room number","Zimmernummer"],["Por ejemplo 214","For example 214","Zum Beispiel 214"],
+ ["Acepto las normas de la app: horas de silencio, mañana familiar en la piscina y volumen máximo por zona.","I accept the app rules: quiet hours, family morning at the pool and maximum volume per area.","Ich akzeptiere die Regeln: Ruhezeiten, Familienvormittag am Pool und Höchstlautstärke pro Bereich."],
+ ["Entra en tu cuenta","Sign in","Anmelden"],["Con tu número de habitación y tu apellido.","With your room number and surname.","Mit Zimmernummer und Nachname."],["Entrar","Sign in","Anmelden"],
+ ["Tu cuenta está lista.","Your account is ready.","Dein Konto ist bereit."],["+30 puntos de bienvenida","+30 welcome points","+30 Willkommenspunkte"],["Empezar","Start","Los geht's"],
+ ["Escribe tu nombre.","Enter your first name.","Gib deinen Vornamen ein."],["Escribe tu apellido.","Enter your surname.","Gib deinen Nachnamen ein."],["La habitación tiene 3 cifras, de la 101 a la 699.","The room has 3 digits, from 101 to 699.","Die Zimmernummer hat 3 Ziffern, von 101 bis 699."],
+ ["Tienes que aceptar las normas para continuar.","You need to accept the rules to continue.","Du musst die Regeln akzeptieren, um weiterzumachen."],["No hay ninguna cuenta con esa habitación y ese apellido en este navegador.","There's no account with that room and surname in this browser.","In diesem Browser gibt es kein Konto mit diesem Zimmer und Nachnamen."],
+ ["Confirmar pago","Confirm payment","Zahlung bestätigen"],["Total","Total","Gesamt"],["Forma de pago","Payment method","Zahlungsart"],["Se paga al hacer el check-out","Paid at check-out","Wird beim Check-out bezahlt"],["Con mis puntos","With my points","Mit meinen Punkten"],
+ ["Demo académica: el pago se simula y no se cobra nada.","Academic demo: the payment is simulated and nothing is charged.","Akademische Demo: Die Zahlung ist simuliert, es wird nichts berechnet."],["Verificando el pago…","Verifying payment…","Zahlung wird geprüft…"],["Descontando tus puntos","Deducting your points","Punkte werden abgezogen"],
+ ["Pago verificado","Payment verified","Zahlung bestätigt"],["Concepto","Item","Posten"],["Referencia","Reference","Referenz"],["Hora","Time","Uhrzeit"],["Listo","Done","Fertig"],["Puntos","Points","Punkte"],
+ ["No se ha podido completar el pago","The payment couldn't be completed","Die Zahlung konnte nicht abgeschlossen werden"],["No tienes puntos suficientes.","You don't have enough points.","Du hast nicht genug Punkte."],
+ ["Cerrar sesión","Sign out","Abmelden"],["Mis pagos","My payments","Meine Zahlungen"],["Aún no has pagado nada.","You haven't paid for anything yet.","Du hast noch nichts bezahlt."],["Más opciones","More options","Weitere Optionen"],["Invitado","Guest","Gast"],["Cancelar","Cancel","Abbrechen"],["Pago","Payment","Zahlung"],["Cuenta","Account","Konto"],["Turno","Turn","Runde"],["Secciones de la app","App sections","App-Bereiche"],["Zona","Area","Bereich"],["Duración","Duration","Dauer"],["Categorías","Categories","Kategorien"]
 ].forEach(([es,en,de]) => I18N[es] = [en,de]);
 const ORD = ["1st","2nd","3rd"];
 const I18N_RX = [
@@ -1800,7 +1976,13 @@ const I18N_RX = [
  [/^Máx\. (\d+) dB$/, "Max. $1 dB", "Max. $1 dB"], [/^máx\. (\d+) dB$/, "max. $1 dB", "max. $1 dB"],
  [/^Mañana familiar hasta las (\d+):00$/, "Family morning until $1:00", "Familienvormittag bis $1:00"],
  [/^Con (\d+) % de descuento: la gente se aburre 😴$/, "$1 % off: people are bored 😴", "$1 % Rabatt: Alle langweilen sich 😴"],
- [/^(\d+) min$/, "$1 min", "$1 Min."]
+ [/^(\d+) min$/, "$1 min", "$1 Min."],
+ [/^¡Hola, (.+)!$/, "Hi, $1!", "Hallo, $1!"], [/^Hola de nuevo, (.+)\.$/, "Welcome back, $1.", "Willkommen zurück, $1."],
+ [/^Todo lo que pagues se carga a la habitación (\d+)\.$/, "Everything you pay is charged to room $1.", "Alles, was du bezahlst, geht auf Zimmer $1."],
+ [/^Cargo a la habitación (\d+)$/, "Charge to room $1", "Auf Zimmer $1 buchen"], [/^(\d+) puntos · tienes (\d+)$/, "$1 points · you have $2", "$1 Punkte · du hast $2"],
+ [/^Pagar (.+)$/, "Pay $1", "$1 bezahlen"], [/^Conectando con la habitación (\d+)$/, "Connecting to room $1", "Verbindung mit Zimmer $1"],
+ [/^Habitación (\d+) · (\d+) puntos$/, "Room $1 · $2 points", "Zimmer $1 · $2 Punkte"], [/^(.+) · Pago verificado$/, "$1 · Payment verified", "$1 · Zahlung bestätigt"],
+ [/^Canción suelta · (.+)$/, "Single song · $1", "Einzelner Song · $1"]
 ];
 function trCore(s, L){
   const i = L==="en" ? 0 : 1;
@@ -1855,6 +2037,70 @@ setInterval(() => {
   renderTvLang(); trTree($("#view-tv"), TVLANG);
 }, 8000);
 
+/* ========== CUENTA (registro e inicio de sesión, solo en este navegador) ========== */
+let ONB = "welcome", ONBERR = "";
+function renderWho(){ $("#who").innerHTML = USER ? `<b style="color:#fff">${esc(USER.name)}</b> · Hab. <b style="color:#fff">${esc(ME)}</b>` : `Habitación <b style="color:#fff">${esc(ME)}</b> · Margaritas`; }
+function showOnb(step){ ONB = step || "welcome"; ONBERR = ""; $("#onb").classList.add("on"); document.body.classList.add("onb-open"); renderOnb(); }
+function hideOnb(){ $("#onb").classList.remove("on"); document.body.classList.remove("onb-open"); }
+function onbLangs(){ return `<div class="langs" data-notr>${LANGS.map(([c]) => `<button data-ol="${c}" aria-pressed="${LANG===c}">${c.toUpperCase()}</button>`).join("")}</div>`; }
+function renderOnb(){
+  const el = $("#onb"), hero = `<div class="hero" style="background-image:url('${PH(ONB==="done" ? PHOTOS.pool : PHOTOS.hero, 900)}')">${onbLangs()}<div class="lg"><i>¿</i>What<br>DoYouWanna<br>Hear<i>?</i></div></div>`;
+  if(ONB==="welcome"){
+    el.innerHTML = hero + `<div class="bd"><h2>La música del hotel la eliges tú</h2><p>Pon tu estilo en la piscina, el bar o la terraza, reacciona a lo que suena y gana premios.</p><div class="sp"></div>
+      <button class="btn block" id="oNew">Crear cuenta</button><button class="btn glass block" id="oLog">Ya tengo cuenta</button></div>`;
+    $("#oNew").onclick = () => showOnb("register"); $("#oLog").onclick = () => showOnb("login");
+  } else if(ONB==="register"){
+    el.innerHTML = hero + `<form class="bd" id="oForm" novalidate><h2>Crea tu cuenta</h2><p>Con los datos de tu reserva. Se guardan solo en este navegador.</p>
+      <div class="two"><label class="field"><span>Nombre</span><input class="input" id="oName" autocomplete="given-name" maxlength="20"></label><label class="field"><span>Apellido</span><input class="input" id="oSur" autocomplete="family-name" maxlength="24"></label></div>
+      <label class="field"><span>Número de habitación</span><input class="input" id="oRoom" inputmode="numeric" maxlength="3" placeholder="Por ejemplo 214"></label>
+      <label class="chk"><input type="checkbox" id="oOk"> Acepto las normas de la app: horas de silencio, mañana familiar en la piscina y volumen máximo por zona.</label>
+      <div class="err" role="alert">${esc(ONBERR)}</div>
+      <button class="btn block" type="submit">Crear cuenta</button><button class="link" type="button" id="oBack">Volver</button></form>`;
+    $("#oBack").onclick = () => showOnb("welcome");
+    $("#oForm").onsubmit = (e) => { e.preventDefault(); register(); };
+  } else if(ONB==="login"){
+    el.innerHTML = hero + `<form class="bd" id="oForm" novalidate><h2>Entra en tu cuenta</h2><p>Con tu número de habitación y tu apellido.</p>
+      <label class="field"><span>Número de habitación</span><input class="input" id="oRoom" inputmode="numeric" maxlength="3"></label>
+      <label class="field"><span>Apellido</span><input class="input" id="oSur" autocomplete="family-name" maxlength="24"></label>
+      <div class="err" role="alert">${esc(ONBERR)}</div>
+      <button class="btn block" type="submit">Entrar</button><button class="link" type="button" id="oBack">Volver</button></form>`;
+    $("#oBack").onclick = () => showOnb("welcome");
+    $("#oForm").onsubmit = (e) => { e.preventDefault(); login(); };
+  } else {
+    el.innerHTML = hero + `<div class="bd"><h2>¡Hola, ${esc(USER.name)}!</h2><p>Tu cuenta está lista. Todo lo que pagues se carga a la habitación ${esc(ME)}.</p>
+      <span class="bonus">+30 puntos de bienvenida</span><div class="sp"></div><button class="btn block" id="oGo">Empezar</button></div>`;
+    $("#oGo").onclick = () => { hideOnb(); unlockAudio(); };
+  }
+  el.querySelectorAll("[data-ol]").forEach(b => b.onclick = () => { setLang(b.dataset.ol); renderOnb(); });
+  const f = el.querySelector("input"); if(f) setTimeout(() => f.focus({preventScroll:true}), 60);
+}
+const cap = s => s.trim().replace(/\s+/g," ").replace(/(^|\s)\S/g, c => c.toUpperCase());
+function register(){
+  const name = cap($("#oName").value), sur = cap($("#oSur").value), room = $("#oRoom").value.trim();
+  const fail = m => { ONBERR = m; const x = { n:name, s:sur, r:room, ok:$("#oOk").checked }; renderOnb(); $("#oName").value = x.n; $("#oSur").value = x.s; $("#oRoom").value = x.r; $("#oOk").checked = x.ok; };
+  if(name.length < 2) return fail("Escribe tu nombre.");
+  if(sur.length < 2) return fail("Escribe tu apellido.");
+  if(!/^[1-6]\d{2}$/.test(room)) return fail("La habitación tiene 3 cifras, de la 101 a la 699.");
+  if(!$("#oOk").checked) return fail("Tienes que aceptar las normas para continuar.");
+  USER = { name, surname:sur, room, created:Date.now() }; store.set("user", USER);
+  ME = room; fixRooms();
+  store.del("state4"); S = freshState(); S.me.points = 30; save();
+  renderWho(); renderAll(); audioSync(CFG.playZone, true);
+  ONB = "done"; renderOnb();
+}
+function login(){
+  const room = $("#oRoom").value.trim(), sur = cap($("#oSur").value), u = store.get("user", null) || store.get("lastUser", null);
+  const fail = m => { ONBERR = m; renderOnb(); $("#oRoom").value = room; $("#oSur").value = sur; };
+  const nrm = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+  if(!u || u.room!==room || nrm(u.surname)!==nrm(sur)) return fail("No hay ninguna cuenta con esa habitación y ese apellido en este navegador.");
+  USER = u; store.set("user", USER); ME = room; fixRooms();
+  renderWho(); renderAll(); hideOnb(); toast(`Hola de nuevo, ${USER.name}.`);
+}
+function logout(){
+  if(USER) store.set("lastUser", USER);
+  store.del("user"); USER = null; closeSheet(); closePay(); tab = "zones"; renderWho(); showOnb("welcome");
+}
+
 /* ========== PRESENTATION MODE ========== */
 const PRES = { on:false, i:0, t0:0, dur:0, paused:false, pausedAt:0, timers:[], spot:null, prevBots:true, prevSpeed:10 };
 function wordsDur(txt){ return Math.max(9000, txt.split(/\s+/).length * 430); }
@@ -1884,8 +2130,12 @@ const PRES_STEPS = [
     cap(){ const t = S.zones.piscina.turn; if(!t || t.room===ME) return "El precio es dinámico: depende de la hora punta, de cuánto le queda al turno de otro y de si la gente se aburre."; return "Quitarle el turno a otro cuesta el turno en hora punta, 1 € de recargo y 0,30 € por cada minuto que le queda, como se ve en el ticket. Cuanto más acaba de empezar, más caro."; } },
   { run(){ if(!sheetZone){ switchView("guest"); openSheet("piscina"); sheetStyle = "canarios"; renderSheet(); }
       const t = S.zones.piscina.turn; if(t && t.room!==ME && !stealable(t)) t.start = S.now - S.prices.protectMin;
-      setSpot("#payBtn"); presLater(2500, () => { const b = $("#payBtn"); if(b && !b.disabled) b.click(); else ensureMinePool(); setSpot(".player .art.cover"); }); },
-    cap(){ return "Pago, se carga a mi habitación y la piscina pasa a ser mía: ahora suena mi música y todo el mundo lo ve."; } },
+      setSpot("#payBtn");
+      presLater(1800, () => { const b = $("#payBtn"); if(b && !b.disabled){ b.click(); setSpot("#pay .meth"); } else ensureMinePool(); });
+      presLater(4200, () => { const g = $("#payGo"); if(g) g.click(); });
+      presLater(6200, () => setSpot("#pay .rcpt"));
+      presLater(9200, () => { const d = $("#payDone"); if(d) d.click(); if(!(S.zones.piscina.turn && S.zones.piscina.turn.room===ME)) ensureMinePool(); setSpot(".player .art.cover"); }); },
+    cap(){ return "Pago desde el móvil: se carga a mi habitación o con mis puntos, el pago queda verificado con su referencia y la piscina pasa a ser mía. Ahora suena mi música y todo el mundo lo ve."; } },
   { run(){ switchView("guest"); ensureMinePool(); selZone = "piscina"; goTab("zones"); setSpot(".rxrow");
       const seq = ["fire","dance","fire","clap","fire","dance","fire","clap","dance","fire"];
       seq.forEach((k,i) => presLater(700 + i*650, () => { react("piscina", k, rand(ROOMS)); const g = document.querySelector('.rxrow [data-rx="'+k+'"]'); if(g){ const r = g.getBoundingClientRect(); floatEmoji(RX.find(x => x[0]===k)[1], $("#fx"), r.left + r.width/2 - 15, r.top - 10); } }));
@@ -1911,6 +2161,7 @@ function presShow(){
 }
 function presGo(i){
   if(i < 0) i = 0;
+  if(CO && i!==4) closePay();
   if(i >= PRES_STEPS.length){ presEnd(); return; }
   presClear(); PRES.i = i;
   PRES_STEPS[i].run();
@@ -1918,6 +2169,8 @@ function presGo(i){
 }
 function presStart(){
   PRES.prevBots = S.bots; PRES.prevSpeed = S.speed; if(LANG!=="es") setLang("es");
+  if(!USER){ USER = { name:"Invitado", surname:"Demo", room:"214", created:Date.now(), demo:true }; store.set("user", USER); ME = "214"; fixRooms(); }
+  hideOnb(); closePay(); renderWho();
   store.del("state4"); S = freshState(); S.bots = false; setSpeed(10); save();
   CFG.playZone = "piscina"; selZone = "piscina"; closeSheet(); closeModal();
   PRES.on = true; document.body.classList.add("presenting"); $("#pres").classList.add("on");
@@ -1925,7 +2178,7 @@ function presStart(){
   presGo(0); presTick();
 }
 function presEnd(){
-  PRES.on = false; presClear(); PRES.spot = null; applySpot();
+  PRES.on = false; presClear(); PRES.spot = null; applySpot(); closePay();
   $("#pres").classList.remove("on"); document.body.classList.remove("presenting");
   closeModal(); S.bots = PRES.prevBots; setSpeed(PRES.prevSpeed); save();
   $("#botsOn").checked = S.bots; switchView("guest"); goTab("zones");
@@ -1968,6 +2221,7 @@ $("#botsOn").checked = S.bots;
 setSpeed(S.speed);
 if(window.matchMedia("(max-width:820px)").matches){ $("#dock").classList.add("min"); $("#dockMin").textContent = "Spotify"; $("#dockMin").setAttribute("aria-expanded","false"); }
 renderAll(); renderSettings();
+renderWho(); if(!USER) showOnb("welcome");
 renderLangUi(); if(LANG!=="es"){ trTree($("#app"), LANG); trTree($("#view-tv"), TVLANG); }
 Object.values(STYLES).forEach(s => s.uri && fetchMeta(s.uri));
 spHandleRedirect().then(() => { if(store.get("tok", null)) loadSdk(); loadEmbedApi(); renderSpStatus(); });
