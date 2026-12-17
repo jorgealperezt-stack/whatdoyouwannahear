@@ -2120,6 +2120,15 @@ function ensureMinePool(){
 const PRES_STEPS = [
   { run(){ switchView("guest"); selZone = "piscina"; goTab("zones"); setSpot(".phone"); },
     cap(){ return "Esto es ¿WhatDoYouWannaHear?, la app del hotel con la que los huéspedes eligen la música de la piscina, el bar y la terraza."; } },
+  { run(){ switchView("guest"); closeSheet(); showOnb("register"); setSpot("#onb .bd");
+      const u = PRES.who, t0 = 700;
+      const typeIn = (sel, txt, start) => [...txt].forEach((c,k) => presLater(start + k*110, () => { const el = $(sel); if(el){ el.value = txt.slice(0,k+1); } }));
+      typeIn("#oName", u.name, t0); typeIn("#oSur", u.surname, t0 + u.name.length*110 + 400);
+      const t1 = t0 + (u.name.length + u.surname.length)*110 + 800; typeIn("#oRoom", u.room, t1);
+      const t2 = t1 + u.room.length*110 + 600;
+      presLater(t2, () => { const c = $("#oOk"); if(c) c.checked = true; });
+      presLater(t2 + 900, () => { if(ONB==="register"){ register(); S.bots = false; S.speed = 10; save(); setSpot("#onb .bonus"); } }); },
+    cap(){ return "Cada huésped se registra con su nombre, su apellido y su número de habitación, acepta las normas de la app y recibe 30 puntos de bienvenida. Así cada pago va a su habitación."; } },
   { run(){ switchView("guest"); selZone = "piscina"; goTab("zones"); setSpot(".player .art.cover"); },
     cap(){ const t = S.zones.piscina.turn, n = nowInfo("piscina"); return t ? `Cada zona tiene su propia música. Ahora en la piscina suena ${n.title}, puesta por la habitación ${t.room}, y le quedan ${Math.ceil(remaining(t))} minutos.` : `Cada zona tiene su propia música. Ahora en la piscina suena ${n.title}, la música del hotel.`; } },
   { run(){ switchView("guest"); goTab("zones"); openSheet("piscina"); sheetCat = "es"; renderSheet(true); setSpot(".sh-body .grid");
@@ -2147,10 +2156,24 @@ const PRES_STEPS = [
     cap(){ return `Con los puntos (ahora tengo ${S.me.points}) se canjean cafés, cócteles o turnos gratis. Es fidelización pura: el huésped vuelve a la app y a la barra.`; } },
   { run(){ closeModal(); switchView("guest"); goTab("rank"); setSpot(".podium"); presLater(5000, () => setSpot(".badges")); },
     cap(){ return "El ranking del DJ del día y las insignias convierten la música en un juego que la gente comenta y sube a redes."; } },
+  { run(){ closeModal(); switchView("guest"); goTab("zones"); setSpot("#langBtn");
+      presLater(1500, () => { setLang("en"); setSpot(".phone"); });
+      presLater(6000, () => setLang("de"));
+      presLater(10500, () => setLang("es")); },
+    lang:true,
+    cap(){ return "Muchos huéspedes son extranjeros, así que la app habla su idioma: español, inglés o alemán con un solo toque. La pantalla de la piscina va cambiando de idioma sola."; } },
   { run(){ closeModal(); tvZone = "piscina"; switchView("tv"); setSpot(".stealbox"); presLater(5500, () => setSpot(".tv-cw")); },
     cap(){ return "Junto a la piscina y en cada bar hay una pantalla con lo que suena, quién lo ha puesto, las reacciones y cuánto cuesta quitarle el turno ahora mismo."; } },
   { run(){ closeModal(); switchView("hotel"); setSpot(".kpis"); presLater(5500, () => { const el = $("#insights"); if(el){ el.closest(".card").scrollIntoView({ behavior:"smooth", block:"center" }); setSpot("#insights"); } }); },
-    cap(){ return "Y el hotel gana dinero y datos: ingresos por hora, estilos favoritos, el idioma de la música de sus huéspedes y qué evitar en cada zona. Eso es segmentación."; } }
+    cap(){ return "Y el hotel gana dinero y datos: ingresos por hora, estilos favoritos, el idioma de la música de sus huéspedes y qué evitar en cada zona. Eso es segmentación."; } },
+  { run(){ closeModal(); switchView("hotel"); presLater(150, () => { const c = $("#calcOut"); if(c) c.closest(".card").scrollIntoView({ behavior:"smooth", block:"center" }); setSpot("#calcOut .hero"); });
+      presLater(6500, () => setSpot("#calcOut > div:last-child")); },
+    cap(){ const c = calcCfg(), users = c.rooms*c.occ/100*c.use/100, day = users*c.spend, net = (day - day*c.gift/100)*365 - c.fixed*12, be = Math.ceil((c.fixed/30)/Math.max(0.01, c.spend*(1-c.gift/100)));
+      return `¿Le sale rentable al hotel? Con ${c.rooms} habitaciones, un ${c.occ} % de ocupación y solo un ${c.use} % de huéspedes usándola, deja unos ${(Math.round(net/100)*100).toLocaleString("es-ES")} € al año. Con ${be} habitaciones al día ya se paga sola.`; } },
+  { run(){ closeModal(); switchView("hotel"); presLater(150, () => { const r = $("#rulesCfg"); if(r) r.closest(".card").scrollIntoView({ behavior:"smooth", block:"center" }); setSpot("#rulesCfg"); });
+      presLater(5000, () => { jumpTo(600); switchView("guest"); selZone = "piscina"; goTab("zones"); setSpot(".rchips"); });
+      presLater(9000, () => { openSheet("piscina"); sheetCat = "es"; renderSheet(true); setSpot('.st[data-style="reggaeton"]'); }); },
+    cap(){ return `¿Y si molesta? Manda el hotel: horas de silencio por la noche, mañana familiar en la piscina sin reguetón ni letras explícitas y un volumen máximo por zona que baja por la noche.`; } }
 ];
 function presShow(){
   const st = PRES_STEPS[PRES.i], cap = st.cap();
@@ -2161,15 +2184,18 @@ function presShow(){
 }
 function presGo(i){
   if(i < 0) i = 0;
-  if(CO && i!==4) closePay();
+  if(CO && i!==5) closePay();
+  if(i!==1) hideOnb();
+  if(LANG!=="es" && PRES_STEPS[i] && !PRES_STEPS[i].lang) setLang("es");
   if(i >= PRES_STEPS.length){ presEnd(); return; }
-  presClear(); PRES.i = i;
+  presClear(); PRES.i = i; PRES.t0 = performance.now(); PRES.dur = 1e9;
   PRES_STEPS[i].run();
   setTimeout(() => { if(PRES.on){ presShow(); applySpot(); } }, 80);
 }
 function presStart(){
   PRES.prevBots = S.bots; PRES.prevSpeed = S.speed; if(LANG!=="es") setLang("es");
-  if(!USER){ USER = { name:"Invitado", surname:"Demo", room:"214", created:Date.now(), demo:true }; store.set("user", USER); ME = "214"; fixRooms(); }
+  PRES.who = USER && !USER.demo ? { name:USER.name, surname:USER.surname, room:USER.room } : { name:"Ana", surname:"García", room:"214" };
+  if(!USER){ USER = { ...PRES.who, created:Date.now() }; store.set("user", USER); ME = USER.room; fixRooms(); }
   hideOnb(); closePay(); renderWho();
   store.del("state4"); S = freshState(); S.bots = false; setSpeed(10); save();
   CFG.playZone = "piscina"; selZone = "piscina"; closeSheet(); closeModal();
@@ -2178,7 +2204,9 @@ function presStart(){
   presGo(0); presTick();
 }
 function presEnd(){
-  PRES.on = false; presClear(); PRES.spot = null; applySpot(); closePay();
+  PRES.on = false; presClear(); PRES.spot = null; applySpot(); closePay(); hideOnb(); closeSheet();
+  if(LANG!=="es") setLang("es");
+  { const h = hourNow(); if(h < 12 || h >= 22) jumpTo(785); }
   $("#pres").classList.remove("on"); document.body.classList.remove("presenting");
   closeModal(); S.bots = PRES.prevBots; setSpeed(PRES.prevSpeed); save();
   $("#botsOn").checked = S.bots; switchView("guest"); goTab("zones");
